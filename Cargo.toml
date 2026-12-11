@@ -1,0 +1,18 @@
+[package]
+name = "nestrs-nest-storage"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+repository = "https://github.com/nestrust/nestrs-storage"
+description = "Named local and S3 object stores for Nest Rust"
+
+[lib]
+name = "nest_storage"
+path = "index.rs"
+
+[dependencies]
+bytes = "1"
+nest-core = { package = "nestrs-nest", path = "../nestrs-nest/packages/core", version = "0.2.0" }
+object_store = { version = "0.12.4", features = ["aws"] }
+thiserror = "2"
