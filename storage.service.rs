@@ -13,6 +13,13 @@ pub enum StorageError {
     Path,
     #[error("this disk cannot sign object URLs")]
     Signer,
+    #[error("declared content length does not match the body")]
+    Length,
+    #[error(transparent)]
+    Io(#[from] std::io::Error),
+    #[cfg(feature = "aws-sdk")]
+    #[error("S3 request failed")]
+    S3(#[source] Box<dyn std::error::Error + Send + Sync>),
     #[error(transparent)]
     Backend(#[from] object_store::Error),
 }
@@ -55,6 +62,10 @@ impl Disk {
         value: Bytes,
     ) -> Result<object_store::PutResult, StorageError> {
         Ok(self.store.put(&key_path(key)?, value.into()).await?)
+    }
+
+    pub async fn head(&self, key: &str) -> Result<object_store::ObjectMeta, StorageError> {
+        Ok(self.store.head(&key_path(key)?).await?)
     }
 
     /// The returned body supports chunked reads and may also be collected by the caller.
