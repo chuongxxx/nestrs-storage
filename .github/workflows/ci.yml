@@ -2,8 +2,7 @@ name: Rust checks
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -43,3 +42,4 @@ jobs:
           done
           curl -fsS "$NESTRS_S3_ENDPOINT" >/dev/null
           cargo test --locked --all-features live_s3_metadata_and_signed_download -- --ignored
+      - run: cargo package --locked

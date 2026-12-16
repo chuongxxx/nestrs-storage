@@ -3,6 +3,11 @@
 `nestrs-nest-storage` is a NestRS module for named object stores and for a
 Nest-style local/S3 file service. Rust 1.90 or later is supported.
 
+```toml
+[dependencies]
+nestrs-nest-storage = "0.1.2"
+```
+
 ## Local file service
 
 ```rust
